@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080c0a"><title>Acer Store</title>
+<style>
+:root{--bg:#080c0a;--panel:#121a14;--line:#29372d;--green:#8df542;--muted:#a0ada3}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -10%,#1b3822,transparent 40%),var(--bg);color:#f4f8f4;font-family:Segoe UI,Arial,sans-serif}
+header{height:70px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff18;position:sticky;top:0;background:#080c0aee;backdrop-filter:blur(12px);z-index:5}
+.brand{font-weight:900;letter-spacing:1px}.brand b{color:var(--green)}.pill{font-size:11px;color:var(--green);border:1px solid #8df54266;border-radius:30px;padding:8px 12px}
+main{max-width:1150px;margin:auto;padding:55px 6% 70px}.hero{display:flex;justify-content:space-between;gap:25px;align-items:center;margin-bottom:48px}.eyebrow{font-size:11px;letter-spacing:2px;color:var(--green);font-weight:800}.hero h1{font-size:clamp(40px,6vw,68px);line-height:1;margin:14px 0}.hero h1 span{color:var(--green)}.hero p{color:var(--muted);line-height:1.6;max-width:560px}.hero-mark{font-size:52px;color:var(--green);font-weight:900;border:1px solid #8df54255;border-radius:25px;padding:32px;box-shadow:0 0 55px #8df54219}
+.search{width:100%;max-width:520px;background:#121a14;border:1px solid var(--line);border-radius:11px;padding:14px 16px;color:white;outline:none;margin-top:12px}
+h2{font-size:25px;margin:0 0 8px}.sub{color:var(--muted);font-size:12px;margin:0 0 20px}.filters{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}.filter{background:#121a14;color:#c4cec6;border:1px solid var(--line);border-radius:30px;padding:9px 14px;cursor:pointer}.filter.active,.filter:hover{color:var(--green);border-color:var(--green)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{background:linear-gradient(145deg,#151f18,#101611);border:1px solid var(--line);border-radius:16px;padding:18px;min-width:0}.cardtop{display:flex;align-items:center;justify-content:space-between}.ico{width:48px;height:48px;border-radius:14px;background:#263a2a;display:grid;place-items:center;font-size:24px}.tag{font-size:10px;color:var(--muted);background:#ffffff0b;padding:6px 9px;border-radius:20px}.card h3{font-size:16px;margin:16px 0 6px}.card p{font-size:12px;color:var(--muted);line-height:1.5;min-height:38px}.platform{font-size:10px;color:#9eada1;margin:13px 0}.download{display:block;text-align:center;text-decoration:none;background:var(--green);color:#0a1208;font-weight:900;border-radius:9px;padding:11px;font-size:12px}.download:hover{background:#b5ff77}.note{font-size:10px;color:#829087;line-height:1.5;margin-top:10px}.soon{display:block;text-align:center;border:1px solid #455248;color:#9aa79d;border-radius:9px;padding:10px;font-size:11px}
+.empty{grid-column:1/-1;text-align:center;padding:35px;color:var(--muted);border:1px dashed var(--line);border-radius:14px}
+footer{border-top:1px solid #ffffff16;padding:23px 6%;font-size:11px;color:#839087;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}footer b{color:var(--green)}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}.hero-mark{display:none}}
+@media(max-width:520px){header{padding:0 18px;height:62px}main{padding:38px 18px 50px}.grid{grid-template-columns:1fr 1fr;gap:9px}.card{padding:12px}.card h3{font-size:14px}.card p{font-size:11px}.download{padding:10px 5px}.hero h1{letter-spacing:-2px}}
+</style></head>
+<body>
+<header><div class="brand">ACER <b>STORE</b></div><div class="pill">● DIRECT DOWNLOADS</div></header>
+<main>
+<section class="hero"><div><div class="eyebrow">YOUR DIGITAL PLAYGROUND</div><h1>Apps, one click<br><span>away.</span></h1><p>Choose an app and click Download to start downloading its installer from the publisher's official file server. These are Windows 64-bit installers.</p><input id="search" class="search" type="search" placeholder="Search apps..."></div><div class="hero-mark">acer</div></section>
+<section><h2>Explore apps</h2><p class="sub" id="count">6 direct installers · 4 coming soon</p>
+<div class="filters" id="filters"><button class="filter active" data-cat="All">All</button><button class="filter" data-cat="Browsers">Browsers</button><button class="filter" data-cat="Productivity">Productivity</button><button class="filter" data-cat="Creative">Creative</button><button class="filter" data-cat="Media">Media</button><button class="filter" data-cat="Utilities">Utilities</button></div>
+<div class="grid" id="grid"></div></section>
+</main>
+<footer><span>© 2026 <b>ACER STORE</b> · Independent fan-made project</span><span>Not affiliated with Acer or the listed software publishers.</span></footer>
+<script>
+const apps=[
+{name:"Google Chrome",cat:"Browsers",icon:"🌐",desc:"Google's fast web browser.",platform:"Windows 64-bit",url:"https://dl.google.com/dl/chrome/install/googlechromestandaloneenterprise64.msi",filename:"GoogleChromeEnterprise64.msi"},
+{name:"Mozilla Firefox",cat:"Browsers",icon:"🦊",desc:"A customizable browser from Mozilla.",platform:"Windows 64-bit · English",url:"https://download.mozilla.org/?product=firefox-latest&os=win64&lang=en-US",filename:"Firefox-Installer.exe"},
+{name:"Notepad++",cat:"Productivity",icon:"📝",desc:"Lightweight text and code editor.",platform:"Windows x64",url:"https://github.com/notepad-plus-plus/notepad-plus-plus/releases/download/v8.9.9.1/npp.8.9.9.1.Installer.x64.exe",filename:"npp-8.9.9.1-x64-setup.exe"},
+{name:"Blender",cat:"Creative",icon:"🧊",desc:"Free 3D creation software.",platform:"Windows · Direct installer link not verified",url:null},
+{name:"GIMP",cat:"Creative",icon:"🎨",desc:"Free image editing software.",platform:"Windows · Direct installer link not verified",url:null},
+{name:"VLC Media Player",cat:"Media",icon:"🎬",desc:"Plays a wide range of audio and video files.",platform:"Windows 64-bit",url:"https://download.videolan.org/pub/videolan/vlc/last/win64/vlc-3.0.24-win64.exe",filename:"vlc-3.0.24-win64.exe"},
+{name:"Audacity",cat:"Media",icon:"🎧",desc:"Record and edit audio.",platform:"Windows · Direct installer link not verified",url:null},
+{name:"OBS Studio",cat:"Media",icon:"📹",desc:"Record your screen and stream video.",platform:"Windows x64",url:"https://github.com/obsproject/obs-studio/releases/download/33.0.3/OBS-Studio-33.0.3-Windows-x64-Installer.exe",filename:"OBS-Studio-33.0.3-Windows-x64-Installer.exe"},
+{name:"7-Zip",cat:"Utilities",icon:"🗜️",desc:"Compress and extract files.",platform:"Windows x64",url:"https://github.com/ip7z/7zip/releases/download/26.06/7z2606-x64.exe",filename:"7z2606-x64.exe"},
+{name:"LibreOffice",cat:"Productivity",icon:"📄",desc:"Office suite for documents and spreadsheets.",platform:"Windows · Direct installer link not verified",url:null}
+];
+let cat="All";const grid=document.getElementById("grid"),search=document.getElementById("search");
+function render(){let q=search.value.toLowerCase().trim();let list=apps.filter(a=>(cat==="All"||a.cat===cat)&&(a.name+" "+a.cat+" "+a.desc).toLowerCase().includes(q));document.getElementById("count").textContent=`${list.filter(a=>a.url).length} direct installers shown · ${list.filter(a=>!a.url).length} coming soon`;grid.innerHTML=list.length?list.map(a=>`<article class="card"><div class="cardtop"><div class="ico">${a.icon}</div><span class="tag">${a.cat}</span></div><h3>${a.name}</h3><p>${a.desc}</p><div class="platform">${a.platform}</div>${a.url?`<a class="download" href="${a.url}" download="${a.filename}" target="_blank" rel="noopener">⬇ Download installer</a><div class="note">Downloads from the publisher's official file host. Your browser may ask you to confirm or save the installer.</div>`:`<span class="soon">Direct installer link coming soon</span><div class="note">We haven't verified a direct installer URL yet, so this card won't send you to a download page.</div>`}</article>`).join(""):`<div class="empty">No apps found. Try another search.</div>`}
+document.getElementById("filters").addEventListener("click",e=>{let b=e.target.closest("[data-cat]");if(!b)return;cat=b.dataset.cat;document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));render()});search.addEventListener("input",render);render();
+</script></body></html>
